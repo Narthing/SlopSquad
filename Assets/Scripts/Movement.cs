@@ -24,7 +24,7 @@ public class Movement : MonoBehaviour
 
     [Header("Components Needed")]
     [SerializeField] private Transform PlayerCamera;
-    [SerializeField] private CharacterController Controller;
+    [SerializeField] public CharacterController Controller;
     [SerializeField] private Transform Player;
     [Space]
     [Header("Movement")]

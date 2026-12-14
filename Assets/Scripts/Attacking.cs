@@ -130,7 +130,7 @@ public class Attacking : MonoBehaviour
                     ChargeFailed.SetActive(false);
                     PreCharge.SetActive(true); //make hand display correct one
 
-                    aud.PlayOneShot(ChargingShot, .5f);
+                    aud.PlayOneShot(ChargingShot, .2f);
                 }
             }
             if (charging == true && chargetime <= 0.74) // hand visual
@@ -305,7 +305,10 @@ public class Attacking : MonoBehaviour
         
 
         Instantiate(ChargedShot, cam.position, cam.rotation);
-        aud.PlayOneShot(ChargeShotRelease, 0.5f);
+        aud.PlayOneShot(ChargeShotRelease, 0.2f);
+
+        Vector3 RMBrecoil = new Vector3(0, 0, 20); //define how strong recoil is
+        movement.Controller.SimpleMove(RMBrecoil); //apply recoil to player
 
         Hands.SetActive(false);
         Summon.SetActive(false);
