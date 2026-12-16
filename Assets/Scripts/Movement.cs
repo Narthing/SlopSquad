@@ -1,10 +1,12 @@
 using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
+using System.Collections;
 
 public class Movement : MonoBehaviour
 {
-    
+
+    public bool iframes = false;
     public bool firstperson = true;
 
     public int sloparchhealth = 20;
@@ -108,6 +110,13 @@ public class Movement : MonoBehaviour
         sloparchhealth -= damage;
         int randomclip = Random.Range(0, Hurtsounds.Length);
         aud.PlayOneShot(Hurtsounds[randomclip]);
+        StartCoroutine(IFrames());
+    }
 
+    IEnumerator IFrames()
+    {
+        iframes = true;
+        yield return new WaitForSeconds(0.1f);
+        iframes = false;
     }
 }

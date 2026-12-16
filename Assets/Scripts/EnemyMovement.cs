@@ -67,7 +67,11 @@ public class EnemyMovement : MonoBehaviour
         if(other.gameObject.name == "Player")
         {
             Movement healthscript = other.gameObject.GetComponent<Movement>();
-            healthscript.Hurt(1);
+            if(healthscript.iframes == false)
+            {
+                healthscript.Hurt(1);
+            }
+            
         }
     }
     IEnumerator SuperSanicBehavior()

@@ -14,6 +14,7 @@ public class Attacking : MonoBehaviour
     public GameObject ChargedShot;
     public GameObject Tornado;
     public GameObject Bomb;
+    public GameObject KameSlopeha;
 
     [Space(7)]
     [Header("Enemy Spawning Keybinds")]
@@ -361,4 +362,10 @@ public class Attacking : MonoBehaviour
         PreCharge.SetActive(false);
     }
     
+    IEnumerator RKameslopeha()
+    {
+        Instantiate(ChargedShot, cam.position, cam.rotation, cam.transform);
+        yield return new WaitForSeconds(1);
+    }
+
 }
