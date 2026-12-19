@@ -16,7 +16,11 @@ public class TheKidScript : MonoBehaviour
     [Header("Bools")]
     public bool dead = false;
     public bool played = false;
+
     
+
+    
+
     private void Start()
     {
         aud = GetComponent<AudioSource>();
@@ -27,11 +31,12 @@ public class TheKidScript : MonoBehaviour
         {
             played = true;
             aud.PlayOneShot(thekiddeath, 0.12f);
+            dead = true;
         }
     }
     private void OnTriggerEnter(Collider other)
     {
-        if (other.gameObject.tag == "Player")
+        if (other.gameObject.tag == "Player" && dead == false)
         {
             aud.PlayOneShot(thekidline);
         }

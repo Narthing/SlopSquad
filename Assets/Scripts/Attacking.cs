@@ -101,7 +101,7 @@ public class Attacking : MonoBehaviour
             if (canshoottimerbool == true) // wait 0.5 seconds before turning canshoot true
             {
 
-                canshoottimer += Time.deltaTime;
+                canshoottimer += Time.deltaTime; 
                 if (canshoottimer >= 0.5f)
                 {
                     canshoot = true;
@@ -211,7 +211,7 @@ public class Attacking : MonoBehaviour
                 StartCoroutine(FailedChargeShot()); //if they wait too long then start the coroutine
             }
 
-            if (Input.GetMouseButtonUp(1))
+            if (Input.GetMouseButtonUp(1)) //RELASE
             {
                 aud.Stop();
 

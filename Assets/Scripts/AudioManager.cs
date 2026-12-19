@@ -7,13 +7,12 @@ public class AudioManager : MonoBehaviour
     [Header("resolution thingies just in case")]
     public int targetWidth = 1920;
     public int targetHeight = 1080;
-    public bool setFullScreen = true;
 
     void Awake()
     {
         // false means it is in windowed mode
         // for fullscreen set the third parameter to true or use a FullScreenMode parameter
-        Screen.SetResolution(targetWidth, targetHeight, setFullScreen);
+        Screen.SetResolution(targetWidth, targetHeight, false);
         Debug.Log("Resolution set to " + targetWidth + "x" + targetHeight);
     }
 

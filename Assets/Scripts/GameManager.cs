@@ -23,7 +23,7 @@ public class GameManager : MonoBehaviour
     {
         if(gameObject.name == "SkiptextGO")
         {
-            if (Input.GetKeyDown(KeyCode.B))
+            if (Input.GetKeyDown(KeyCode.O))
             {
                 SceneManager.LoadScene("SampleScene 2");
             }

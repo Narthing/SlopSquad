@@ -40,7 +40,7 @@ public class Respawn : MonoBehaviour
                 else if(randomint == 7) { aud.PlayOneShot(r7, 3.4f); }
                 else if(randomint == 8) { aud.PlayOneShot(r8, 3.4f); }
                 else if(randomint == 9) { aud.PlayOneShot(r9, 3.4f); }
-                cc.enabled = false; // temporarily disable
+                cc.enabled = false; // temporarily disable to stop momentum
                 other.transform.position = new Vector3(-1.81f, 4, -10.894f);
                 cc.enabled = true;  // re-enable
             }

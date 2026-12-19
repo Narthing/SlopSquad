@@ -23,20 +23,20 @@ public class SlopProjectile : MonoBehaviour
 
     private void Start()
     {
-        StartCoroutine(Despawn());
+        StartCoroutine(Despawn()); //start despawn timer
         aud = GetComponent<AudioSource>();
-        aud.outputAudioMixerGroup = hitsoundmixergroup;
+        aud.outputAudioMixerGroup = hitsoundmixergroup; //define the audio mixer the aud is using
     }
     
     void Update()
     {
         if(gameObject.tag == "slopshoot")
         {
-            transform.Translate(0, 0, speed * Time.deltaTime);
+            transform.Translate(0, 0, speed * Time.deltaTime); //move projectile
             float rtat = transform.rotation.z;
 
             if (!gameObject.name.Contains("ChargedShotRevamp"))
-            {transform.Rotate(0, 0, rtat + 18);}
+            {transform.Rotate(0, 0, rtat + 18);} //make projectile spin
             else
             {transform.Rotate(0, 0, rtat + 1);}
         }
@@ -49,9 +49,8 @@ public class SlopProjectile : MonoBehaviour
         
             if(other.gameObject.tag == "enemy" || other.gameObject.tag == "Chipmunk")
             {
-                Debug.Log("tags gone through");
-                Enemy enemy = other.gameObject.GetComponent<Enemy>();
-                enemy.DecreaseHealth(Damage);
+                Enemy enemy = other.gameObject.GetComponent<Enemy>(); //get enemy
+                enemy.DecreaseHealth(Damage); //deal damage
                 if(enemy.health <= 0)
                 {
                     if (other.CompareTag("Chipmunk"))

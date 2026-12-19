@@ -1,3 +1,4 @@
+using UnityEngine.SceneManagement;
 using System.Collections;
 using UnityEngine;
 using UnityEngine.Audio;
@@ -26,6 +27,10 @@ public class EnemyMovement : MonoBehaviour
     [Header("Player")]
     public Transform Player;
 
+    [Space(7)]
+    [Header("Player")]
+    public Scene currentscene;
+
     void Start()
     {
         rb = GetComponent<Rigidbody>();
@@ -36,6 +41,7 @@ public class EnemyMovement : MonoBehaviour
             aud = GetComponent<AudioSource>();
             aud.outputAudioMixerGroup = Dashgroup;
         }
+        currentscene = SceneManager.GetActiveScene();
     }
 
     // Update is called once per frame
@@ -67,7 +73,7 @@ public class EnemyMovement : MonoBehaviour
         if(other.gameObject.name == "Player")
         {
             Movement healthscript = other.gameObject.GetComponent<Movement>();
-            if(healthscript.iframes == false)
+            if(healthscript.iframes == false && currentscene.name == "SampleScene 3")
             {
                 healthscript.Hurt(1);
             }
