@@ -5,15 +5,7 @@ using UnityEngine.Audio;
 public class SlopProjectile : MonoBehaviour
 {
     [Header("Audio")]
-    public AudioSource aud;
-    public AudioClip killsound;
-    public AudioClip hitsound;
-
-    public AudioClip chipmunkOUCH;
-    public AudioClip chipmunkSTOP;
-    public AudioClip chipmunkDEATH;
-    
-    public AudioMixerGroup hitsoundmixergroup;
+    public AudioManager audmanager;
 
     [Space(7)]
     [Header("Ints")]
@@ -23,9 +15,9 @@ public class SlopProjectile : MonoBehaviour
 
     private void Start()
     {
+        
+        audmanager = GameObject.Find("AudioManager").GetComponent<AudioManager>();
         StartCoroutine(Despawn()); //start despawn timer
-        aud = GetComponent<AudioSource>();
-        aud.outputAudioMixerGroup = hitsoundmixergroup; //define the audio mixer the aud is using
     }
     
     void Update()
@@ -45,7 +37,6 @@ public class SlopProjectile : MonoBehaviour
 
     private void OnTriggerEnter(Collider other)
     {
-        Debug.Log("triggered");
         
             if(other.gameObject.tag == "enemy" || other.gameObject.tag == "Chipmunk")
             {
@@ -55,30 +46,23 @@ public class SlopProjectile : MonoBehaviour
                 {
                     if (other.CompareTag("Chipmunk"))
                     {
-                        aud.PlayOneShot(chipmunkDEATH, 0.8f);
+                        audmanager.ChipmunkNoises(3); //play chipmunk killsound since its not 1 or 2
                     }
                     else
                     {
-                        aud.PlayOneShot(killsound);
+                        audmanager.PlayKillsound();
                     }
                 }
                 else
                 {
                     if (other.CompareTag("Chipmunk"))
                     {
-                        int randomint = Random.Range(1, 3);
-                        if(randomint == 2)
-                        {
-                            aud.PlayOneShot(chipmunkOUCH);
-                        }
-                        if (randomint == 1)
-                        {
-                            aud.PlayOneShot(chipmunkSTOP);
-                        }
+                        int randomint = Random.Range(0, 2);
+                        audmanager.ChipmunkNoises(randomint);
                     }
                     else
                     {
-                        aud.PlayOneShot(hitsound);
+                        audmanager.PlayHitsound();
                     }
                 }
             }

@@ -12,49 +12,66 @@ public class AudioManager : MonoBehaviour
     {
         // false means it is in windowed mode
         // for fullscreen set the third parameter to true or use a FullScreenMode parameter
-        Screen.SetResolution(targetWidth, targetHeight, false);
-        Debug.Log("Resolution set to " + targetWidth + "x" + targetHeight);
+        //Screen.SetResolution(targetWidth, targetHeight, false);
+        //Debug.Log("Resolution set to " + targetWidth + "x" + targetHeight);
     }
 
     
 
     [Space(6)]
     [Header("Audio thingies")]
-    public Enemy thekidshealth;
-    public bool played = false;
 
     [Space(6)]
     [Header("Audio thingies")]
     public AudioSource aud;
-    public AudioClip HomeSweetGrave;
+    public AudioSource SSanicfixer;
+    public AudioSource Hitsoundfixer; //these are labled fixer just so only one clip plays at a time.
+    public AudioSource Killsoundfixer;
+
+    [Space(3)]
+    public AudioClip SSdash;
+    public AudioClip Hitsound;
+    public AudioClip Killsound;
+
+    [Space(3)]
+    public AudioClip chipmunkOUCH;
+    public AudioClip chipmunkSTOP;
+    public AudioClip chipmunkDEATH;
 
     void Start()
     {
         aud = GetComponent<AudioSource>();
-    }
-
-    // Update is called once per frame
-    void Update()
-    {
         Scene scene = SceneManager.GetActiveScene();
-        if(scene.name != "SampleScene 3")
-        {
-            if (thekidshealth.health <= 0 && played == false)
-            {
-                played = true;
-                StartCoroutine(Playhomesweetgrave());
-            }
-            else
-            {
-
-            }
-        }
     }
 
-    
-    IEnumerator Playhomesweetgrave()
+    public void PlayHitsound()
     {
-        yield return new WaitForSeconds(8);
-        aud.PlayOneShot(HomeSweetGrave, 0.13f);
+        Hitsoundfixer.clip = Hitsound;
+        Hitsoundfixer.Play();
+    }
+    public void PlayKillsound()
+    {
+        Killsoundfixer.clip = Killsound;
+        Killsoundfixer.Play();
+    }
+    public void PlaySSdash()
+    {
+        SSanicfixer.clip = SSdash;
+        SSanicfixer.Play();
+    }
+    public void ChipmunkNoises(int sound) //noises for chipmunk, 0 and 1 are hitsounds, anything else is killsound.
+    {
+        if(sound == 0)
+        {
+            aud.PlayOneShot(chipmunkOUCH);
+        }
+        else if(sound == 1)
+        {
+            aud.PlayOneShot(chipmunkSTOP);
+        }
+        else
+        {
+            aud.PlayOneShot(chipmunkDEATH);
+        }
     }
 }

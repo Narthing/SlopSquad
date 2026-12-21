@@ -18,9 +18,6 @@ public class Movement : MonoBehaviour
 
     public AudioSource aud;
     public AudioClip[] Hurtsounds;
-    public AudioSource HitsoundAud;
-    public AudioSource KillsoundAud;
-    public AudioSource SSanicAud;
     
     private Vector3 Velocity;
     private Vector3 PlayerMovementInput;
