@@ -20,7 +20,7 @@ public class SlopProjectile : MonoBehaviour
         StartCoroutine(Despawn()); //start despawn timer
     }
     
-    void Update()
+    void FixedUpdate()
     {
         if(gameObject.tag == "slopshoot")
         {
