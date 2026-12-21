@@ -12,7 +12,7 @@ public class SlopProjectile : MonoBehaviour
     public AudioClip chipmunkOUCH;
     public AudioClip chipmunkSTOP;
     public AudioClip chipmunkDEATH;
-
+    
     public AudioMixerGroup hitsoundmixergroup;
 
     [Space(7)]

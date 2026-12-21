@@ -18,6 +18,9 @@ public class Movement : MonoBehaviour
 
     public AudioSource aud;
     public AudioClip[] Hurtsounds;
+    public AudioSource HitsoundAud;
+    public AudioSource KillsoundAud;
+    public AudioSource SSanicAud;
     
     private Vector3 Velocity;
     private Vector3 PlayerMovementInput;
@@ -47,7 +50,7 @@ public class Movement : MonoBehaviour
     {
         if(healthtext != null)
         {
-            healthtext.text = "HEALtH: " + sloparchhealth.ToString();
+            healthtext.text = "HEALtH: " + sloparchhealth.ToString(); //update health
         }
 
         PlayerMovementInput = new Vector3(Input.GetAxisRaw("Horizontal"), 0f, Input.GetAxisRaw("Vertical"));

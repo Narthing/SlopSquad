@@ -38,7 +38,7 @@ public class ConversationScript : MonoBehaviour
 
     private void OnTriggerEnter(Collider other)
     {
-        if (gameObject.name == "me" && talkedto1 == false && other.gameObject.tag == "Player")
+        if (gameObject.name == "rubilee" && talkedto1 == false && other.gameObject.tag == "Player")
         {
             StartCoroutine(Convo1());
         }
