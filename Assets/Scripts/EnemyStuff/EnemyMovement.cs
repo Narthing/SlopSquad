@@ -18,30 +18,26 @@ public class EnemyMovement : MonoBehaviour
     public bool ssdash = false;
 
     [Space(7)]
-    [Header("Audio")]
-    public AudioSource aud;
-    public AudioClip SSDASH;
-    public AudioMixerGroup Dashgroup;
-
-    [Space(7)]
     [Header("Player")]
     public Transform Player;
 
     [Space(7)]
-    [Header("Player")]
+    [Header("Scene")]
     public Scene currentscene;
+
+    [Space(5)]
+    [Header("Audio")]
+    public AudioManager audmanager;
+
 
     void Start()
     {
         rb = GetComponent<Rigidbody>();
         GameObject player = GameObject.Find("Player");
         Player = player.transform;
-        if(gameObject.name.Contains("Super Sanic"))
-        {
-            aud = GetComponent<AudioSource>();
-            aud.outputAudioMixerGroup = Dashgroup;
-        }
         currentscene = SceneManager.GetActiveScene();
+
+        audmanager = GameObject.Find("AudioManager").GetComponent<AudioManager>(); 
     }
 
     // Update is called once per frame
@@ -101,7 +97,7 @@ public class EnemyMovement : MonoBehaviour
         ssdash = true;
         Vector3 explosionPos = transform.position - transform.forward * 5f;
 
-        aud.PlayOneShot(SSDASH, 0.2f);
+        audmanager.PlaySSdash();
         rb.AddExplosionForce(120, explosionPos, 8, -0.7f, ForceMode.VelocityChange);
         yield return new WaitForSeconds(4.5f);
         ssdash = false;

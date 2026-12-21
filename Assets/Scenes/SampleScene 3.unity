@@ -57636,7 +57636,7 @@ MonoBehaviour:
   SSanicfixer: {fileID: 1890543787}
   Hitsoundfixer: {fileID: 1890543789}
   Killsoundfixer: {fileID: 1890543788}
-  SSdash: {fileID: 8300000, guid: ecccd360685b4844dac82dafb48347a9, type: 3}
+  SSdash: {fileID: 8300000, guid: 95e54172e7d886547a17356e4b25ef55, type: 3}
   Hitsound: {fileID: 8300000, guid: 3199570f86e5d764295586342bfaae58, type: 3}
   Killsound: {fileID: 8300000, guid: 6a72edb8b26de7842946f0214a035869, type: 3}
   chipmunkOUCH: {fileID: 8300000, guid: d735eb5668c5f5a44be04b4f478b4c90, type: 3}

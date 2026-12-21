@@ -14,6 +14,7 @@ public class AudioManager : MonoBehaviour
         // for fullscreen set the third parameter to true or use a FullScreenMode parameter
         //Screen.SetResolution(targetWidth, targetHeight, false);
         //Debug.Log("Resolution set to " + targetWidth + "x" + targetHeight);
+        SSanicfixer.volume = 0.3f;
     }
 
     
@@ -42,6 +43,7 @@ public class AudioManager : MonoBehaviour
     {
         aud = GetComponent<AudioSource>();
         Scene scene = SceneManager.GetActiveScene();
+        
     }
 
     public void PlayHitsound()
