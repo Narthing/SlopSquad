@@ -9,6 +9,7 @@ TagManager:
   - enemy
   - slopshoot
   - respawn
+  - Axe
   layers:
   - Default
   - TransparentFX
@@ -18,7 +19,7 @@ TagManager:
   - UI
   - Sloparch
   - SuperSanic
-  - 
+  - chargeshot
   - 
   - 
   - 
@@ -46,6 +47,12 @@ TagManager:
   - name: Default
     uniqueID: 0
     locked: 0
+  - name: yellow
+    uniqueID: 634286767
+    locked: 0
+  - name: black
+    uniqueID: 1955154979
+    locked: 0
   m_RenderingLayers:
   - Default
   - Light Layer 1
@@ -55,3 +62,4 @@ TagManager:
   - Light Layer 5
   - Light Layer 6
   - Light Layer 7
+  m_MigratedRenderPipelines: []

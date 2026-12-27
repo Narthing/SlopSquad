@@ -15,6 +15,7 @@ public class AudioManager : MonoBehaviour
         //Screen.SetResolution(targetWidth, targetHeight, false);
         //Debug.Log("Resolution set to " + targetWidth + "x" + targetHeight);
         SSanicfixer.volume = 0.3f;
+        Hitsoundfixer.volume = 0.8f;
     }
 
     

@@ -15,7 +15,7 @@ public class Spin : MonoBehaviour {
 	public bool alt5 = false;
 
     [Space(7)]
-    [Header("XYZ")]
+    [Header("XYZ alt 3")]
     public float x = 0;
 	public float y = 0;
 	public float z = 0;

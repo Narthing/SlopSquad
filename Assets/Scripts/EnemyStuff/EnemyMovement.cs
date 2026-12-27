@@ -52,8 +52,6 @@ public class EnemyMovement : MonoBehaviour
             float distance = Vector3.Distance(gameObject.transform.position, Player.transform.position);
             if(distance <= 15 && ssdash == false)
             {
-                Debug.Log("Dash Preformed");
-                
                 StartCoroutine(dash());
             }
         }

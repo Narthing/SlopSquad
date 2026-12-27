@@ -14,7 +14,6 @@ GameObject:
   - component: {fileID: 7847546740728121625}
   - component: {fileID: 5983881061412489065}
   - component: {fileID: 4600702260166454199}
-  - component: {fileID: 8479771794847638742}
   m_Layer: 0
   m_Name: ChargedShotRevamp
   m_TagString: slopshoot
@@ -4771,7 +4770,7 @@ ParticleSystem:
     vectorLabel1_3: W
 --- !u!199 &7847546740728121625
 ParticleSystemRenderer:
-  serializedVersion: 6
+  serializedVersion: 7
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -4817,6 +4816,7 @@ ParticleSystemRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 0
+  m_MaskInteraction: 0
   m_RenderMode: 0
   m_MeshDistribution: 0
   m_SortMode: 0
@@ -4848,7 +4848,6 @@ ParticleSystemRenderer:
   m_MeshWeighting1: 1
   m_MeshWeighting2: 1
   m_MeshWeighting3: 1
-  m_MaskInteraction: 0
 --- !u!135 &5983881061412489065
 SphereCollider:
   m_ObjectHideFlags: 0
@@ -4882,111 +4881,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 52e939bf18acebe48870b90368bd7205, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SlopProjectile
-  aud: {fileID: 0}
-  killsound: {fileID: 8300000, guid: df246ba68f2c3b54fafa488a0cfeaac5, type: 3}
-  hitsound: {fileID: 8300000, guid: 5a6c027485d93b244885c356ff2199d5, type: 3}
-  chipmunkOUCH: {fileID: 8300000, guid: d735eb5668c5f5a44be04b4f478b4c90, type: 3}
-  chipmunkSTOP: {fileID: 8300000, guid: 3cab20e51cd96e547a573967769fe86f, type: 3}
-  chipmunkDEATH: {fileID: 8300000, guid: 27630e1b328cb4644b4040c3f1e3d0d5, type: 3}
-  hitsoundmixergroup: {fileID: -886733916313850885, guid: ef23eed5114a7e24889476019b69c98d, type: 2}
+  audmanager: {fileID: 0}
   Damage: 35
---- !u!82 &8479771794847638742
-AudioSource:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4755413062862370648}
-  m_Enabled: 1
-  serializedVersion: 4
-  OutputAudioMixerGroup: {fileID: 0}
-  m_audioClip: {fileID: 0}
-  m_Resource: {fileID: 0}
-  m_PlayOnAwake: 1
-  m_Volume: 1
-  m_Pitch: 1
-  Loop: 0
-  Mute: 0
-  Spatialize: 0
-  SpatializePostEffects: 0
-  Priority: 128
-  DopplerLevel: 1
-  MinDistance: 230.07826
-  MaxDistance: 500
-  Pan2D: 0
-  rolloffMode: 0
-  BypassEffects: 0
-  BypassListenerEffects: 0
-  BypassReverbZones: 0
-  rolloffCustomCurve:
-    serializedVersion: 2
-    m_Curve:
-    - serializedVersion: 3
-      time: 0
-      value: 1
-      inSlope: 0
-      outSlope: 0
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0.33333334
-      outWeight: 0.33333334
-    - serializedVersion: 3
-      time: 1
-      value: 0
-      inSlope: 0
-      outSlope: 0
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0.33333334
-      outWeight: 0.33333334
-    m_PreInfinity: 2
-    m_PostInfinity: 2
-    m_RotationOrder: 4
-  panLevelCustomCurve:
-    serializedVersion: 2
-    m_Curve:
-    - serializedVersion: 3
-      time: 0
-      value: 0
-      inSlope: 0
-      outSlope: 0
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0.33333334
-      outWeight: 0.33333334
-    m_PreInfinity: 2
-    m_PostInfinity: 2
-    m_RotationOrder: 4
-  spreadCustomCurve:
-    serializedVersion: 2
-    m_Curve:
-    - serializedVersion: 3
-      time: 0
-      value: 0
-      inSlope: 0
-      outSlope: 0
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0.33333334
-      outWeight: 0.33333334
-    m_PreInfinity: 2
-    m_PostInfinity: 2
-    m_RotationOrder: 4
-  reverbZoneMixCustomCurve:
-    serializedVersion: 2
-    m_Curve:
-    - serializedVersion: 3
-      time: 0
-      value: 1
-      inSlope: 0
-      outSlope: 0
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0.33333334
-      outWeight: 0.33333334
-    m_PreInfinity: 2
-    m_PostInfinity: 2
-    m_RotationOrder: 4
+  speed: 55
 --- !u!1 &8122089993384356642
 GameObject:
   m_ObjectHideFlags: 0
@@ -9754,7 +9651,7 @@ ParticleSystem:
     vectorLabel1_3: W
 --- !u!199 &8811705239477895856
 ParticleSystemRenderer:
-  serializedVersion: 6
+  serializedVersion: 7
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -9799,7 +9696,8 @@ ParticleSystemRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 0
+  m_SortingOrder: 4
+  m_MaskInteraction: 0
   m_RenderMode: 0
   m_MeshDistribution: 0
   m_SortMode: 0
@@ -9831,4 +9729,3 @@ ParticleSystemRenderer:
   m_MeshWeighting1: 1
   m_MeshWeighting2: 1
   m_MeshWeighting3: 1
-  m_MaskInteraction: 0

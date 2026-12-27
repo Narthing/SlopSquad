@@ -40,7 +40,7 @@ public class SlopProjectile : MonoBehaviour
         
             if(other.gameObject.tag == "enemy" || other.gameObject.tag == "Chipmunk")
             {
-                Enemy enemy = other.gameObject.GetComponent<Enemy>(); //get enemy
+                Enemy enemy = other.gameObject.GetComponent<Enemy>(); //get enemy script
                 enemy.DecreaseHealth(Damage); //deal damage
                 if(enemy.health <= 0)
                 {

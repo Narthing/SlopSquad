@@ -2,7 +2,6 @@ using UnityEngine;
 
 public class Kameslopeha : MonoBehaviour
 {
-    public GameObject kameslopprefab;
     public bool shouldgrow = true;
     void Start()
     {

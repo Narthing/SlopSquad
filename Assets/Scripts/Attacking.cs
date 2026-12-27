@@ -14,7 +14,8 @@ public class Attacking : MonoBehaviour
     public GameObject ChargedShot;
     public GameObject Tornado;
     public GameObject Bomb;
-    public GameObject KameSlopeha;
+    public GameObject KameBallPrefab;
+    public GameObject KameBeamPrefab;
 
     [Space(7)]
     [Header("Enemy Spawning Keybinds")]
