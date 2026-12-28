@@ -11,6 +11,7 @@ public class EnemyMovement : MonoBehaviour
     public float movespeed = 16;
     public float climbspeed = 16;
     public float SSspeed = 4;
+    public float Damage = 1;
 
     [Space(7)]
     [Header("Bools")]
@@ -69,7 +70,7 @@ public class EnemyMovement : MonoBehaviour
             Movement healthscript = other.gameObject.GetComponent<Movement>();
             if(healthscript.iframes == false && currentscene.name == "SampleScene 3")
             {
-                healthscript.Hurt(1);
+                healthscript.Hurt(Damage);
             }
             
         }

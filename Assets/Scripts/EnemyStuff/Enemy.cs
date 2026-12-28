@@ -3,7 +3,7 @@ using UnityEngine;
 public class Enemy : MonoBehaviour
 {
     public Movement movement;
-    public int health = 20;
+    public float health = 20;
 
     public void Start()
     {
@@ -11,7 +11,7 @@ public class Enemy : MonoBehaviour
         movement = player.GetComponent<Movement>();
     }
 
-    public void DecreaseHealth(int amount)
+    public void DecreaseHealth(float amount)
     {
         health -= amount;
         if (health <= 0)

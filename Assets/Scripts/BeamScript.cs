@@ -24,7 +24,7 @@ public class BeamScript : MonoBehaviour
             EnemyMovement enemymov = other.gameObject.GetComponent<EnemyMovement>(); //get enemy stuff
 
             
-            enemy.DecreaseHealth(1); //slow and hurt enemy
+            enemy.DecreaseHealth(Damage); //slow and hurt enemy
 
             if(enemy.health <= 0)
             {

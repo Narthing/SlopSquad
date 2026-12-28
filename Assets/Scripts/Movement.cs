@@ -9,7 +9,7 @@ public class Movement : MonoBehaviour
     public bool iframes = false;
     public bool firstperson = true;
 
-    public int sloparchhealth = 20;
+    public float sloparchhealth = 20;
     public bool Dead = false;
     public TextMeshProUGUI healthtext;
     public GameObject gameoverscreen;
@@ -105,7 +105,7 @@ public class Movement : MonoBehaviour
         transform.Rotate(0f, PlayerMouseInput.x * Sensetivity, 0f);
         PlayerCamera.transform.localRotation = Quaternion.Euler(xRotation, 0f, 0f);
     }
-    public void Hurt(int damage)
+    public void Hurt(float damage)
     {
         sloparchhealth -= damage;
         int randomclip = Random.Range(0, Hurtsounds.Length);
