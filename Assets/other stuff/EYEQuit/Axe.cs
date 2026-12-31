@@ -9,7 +9,7 @@ public class Axe : MonoBehaviour
     public bool SwingDirection = false;
 
 
-    void Update()
+    void FixedUpdate()
     {
         // choose the axis based on local space instead of world space
         Vector3 localRight = transform.up;   // the axe's own right direction
@@ -50,6 +50,15 @@ public class Axe : MonoBehaviour
         if(gameObject.tag == "spinny")
         {
             //dont do anything
+        }
+        if (col.gameObject.name == "Player")
+        {
+            Movement healthscript = col.gameObject.GetComponent<Movement>();
+            if (healthscript.iframes == false)
+            {
+                healthscript.Hurt(1);
+            }
+
         }
     }
 }
