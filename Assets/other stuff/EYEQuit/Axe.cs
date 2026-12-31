@@ -27,9 +27,9 @@ public class Axe : MonoBehaviour
         }
     }
 
-    void OnCollisionEnter(Collision col) //change swing direction based off if the bool is checked
+    void OnCollisionEnter(Collider other) //change swing direction based off if the bool is checked
     {
-        if(gameObject.tag == "Axe")
+        /*if(gameObject.tag == "Axe")
         {
             if (SwingDirection == false)
             {
@@ -50,10 +50,10 @@ public class Axe : MonoBehaviour
         if(gameObject.tag == "spinny")
         {
             //dont do anything
-        }
-        if (col.gameObject.name == "Player")
+        }*/
+        if (other.gameObject.name == "Player")
         {
-            Movement healthscript = col.gameObject.GetComponent<Movement>();
+            Movement healthscript = other.gameObject.GetComponent<Movement>();
             if (healthscript.iframes == false)
             {
                 healthscript.Hurt(1);
@@ -61,4 +61,5 @@ public class Axe : MonoBehaviour
 
         }
     }
+    
 }

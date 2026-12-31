@@ -2,6 +2,7 @@ using UnityEngine.SceneManagement;
 using System.Collections;
 using UnityEngine;
 using UnityEngine.Audio;
+using NUnit.Framework;
 
 public class EnemyMovement : MonoBehaviour
 {
@@ -51,9 +52,13 @@ public class EnemyMovement : MonoBehaviour
         if(gameObject.layer == 7) //misc super sanic stuff
         {
             float distance = Vector3.Distance(gameObject.transform.position, Player.transform.position);
-            if(distance <= 15 && ssdash == false)
+            if(distance <= 15 && ssdash == false && gameObject.name.Contains("Super"))
             {
-                StartCoroutine(dash());
+                StartCoroutine(dash(120));
+            }
+            else if (distance <= 30 && ssdash == false)
+            {
+                StartCoroutine(dash(30));
             }
         }
         rb.AddForce(transform.forward * movespeed, ForceMode.Force);
@@ -91,13 +96,13 @@ public class EnemyMovement : MonoBehaviour
             timer += Time.deltaTime;
         }
     }*/
-    IEnumerator dash()
+    IEnumerator dash(float power)
     {
         ssdash = true;
         Vector3 explosionPos = transform.position - transform.forward * 5f;
 
         audmanager.PlaySSdash();
-        rb.AddExplosionForce(120, explosionPos, 8, -0.7f, ForceMode.VelocityChange);
+        rb.AddExplosionForce(power, explosionPos, 8, -0.7f, ForceMode.VelocityChange);
         yield return new WaitForSeconds(4.5f);
         ssdash = false;
     }

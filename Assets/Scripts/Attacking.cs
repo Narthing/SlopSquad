@@ -48,6 +48,10 @@ public class Attacking : MonoBehaviour
     public GameObject ChargeFailed;
     public GameObject PreCharge;
 
+    [Space(7)]
+    [Header("Stats")]
+    public float LMBcd = 0.5f;
+
 
     public bool Shoot = false;
     public bool canshoot = true;
@@ -286,7 +290,7 @@ public class Attacking : MonoBehaviour
 
         Instantiate(Shoot1Prefab, cam.position, cam.rotation);
 
-        yield return new WaitForSeconds(0.5f);
+        yield return new WaitForSeconds(LMBcd);
         Hands.SetActive(true);
         Summon.SetActive(false);
         ShootL.SetActive(false);
