@@ -71386,18 +71386,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
-    - target: {fileID: 429666547577845201, guid: a1f790f76f3a5d847aea770a81961b23, type: 3}
-      propertyPath: m_Name
-      value: itssloppintime
-      objectReference: {fileID: 0}
-    - target: {fileID: 1025696084203327508, guid: a1f790f76f3a5d847aea770a81961b23, type: 3}
-      propertyPath: Speed
-      value: 30.5
-      objectReference: {fileID: 0}
-    - target: {fileID: 1025696084203327508, guid: a1f790f76f3a5d847aea770a81961b23, type: 3}
-      propertyPath: SSanicAud
-      value: 
-      objectReference: {fileID: 1890543787}
     - target: {fileID: 1025696084203327508, guid: a1f790f76f3a5d847aea770a81961b23, type: 3}
       propertyPath: killstext
       value: 
@@ -71407,21 +71395,9 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 1594782083}
     - target: {fileID: 1025696084203327508, guid: a1f790f76f3a5d847aea770a81961b23, type: 3}
-      propertyPath: HitsoundAud
-      value: 
-      objectReference: {fileID: 1890543789}
-    - target: {fileID: 1025696084203327508, guid: a1f790f76f3a5d847aea770a81961b23, type: 3}
-      propertyPath: KillsoundAud
-      value: 
-      objectReference: {fileID: 1890543788}
-    - target: {fileID: 1025696084203327508, guid: a1f790f76f3a5d847aea770a81961b23, type: 3}
       propertyPath: gameoverscreen
       value: 
       objectReference: {fileID: 1344833197}
-    - target: {fileID: 1435021945331111690, guid: a1f790f76f3a5d847aea770a81961b23, type: 3}
-      propertyPath: m_Resource
-      value: 
-      objectReference: {fileID: 8300000, guid: ab90c8fcfd869c74db9a45422ecfb81e, type: 3}
     - target: {fileID: 5335289510992815881, guid: a1f790f76f3a5d847aea770a81961b23, type: 3}
       propertyPath: m_Name
       value: Player
@@ -71430,10 +71406,6 @@ PrefabInstance:
       propertyPath: Hands
       value: 
       objectReference: {fileID: 2040549096}
-    - target: {fileID: 6320787945887219160, guid: a1f790f76f3a5d847aea770a81961b23, type: 3}
-      propertyPath: LMBcd
-      value: 0.5
-      objectReference: {fileID: 0}
     - target: {fileID: 6320787945887219160, guid: a1f790f76f3a5d847aea770a81961b23, type: 3}
       propertyPath: ShootL
       value: 
@@ -71462,10 +71434,6 @@ PrefabInstance:
       propertyPath: FireBomb
       value: 
       objectReference: {fileID: 1173442232}
-    - target: {fileID: 6320787945887219160, guid: a1f790f76f3a5d847aea770a81961b23, type: 3}
-      propertyPath: movement
-      value: 
-      objectReference: {fileID: 1890543786}
     - target: {fileID: 6320787945887219160, guid: a1f790f76f3a5d847aea770a81961b23, type: 3}
       propertyPath: PreCharge
       value: 
@@ -71527,17 +71495,6 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: a1f790f76f3a5d847aea770a81961b23, type: 3}
---- !u!114 &1890543786 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 1025696084203327508, guid: a1f790f76f3a5d847aea770a81961b23, type: 3}
-  m_PrefabInstance: {fileID: 1890543785}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9e0a18ed9f0c65a4caaa8fe3fae15a3e, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Movement
 --- !u!82 &1890543787 stripped
 AudioSource:
   m_CorrespondingSourceObject: {fileID: 8425409883897574198, guid: a1f790f76f3a5d847aea770a81961b23, type: 3}

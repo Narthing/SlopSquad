@@ -102,7 +102,7 @@ GameObject:
   - component: {fileID: 5206916334640818924}
   - component: {fileID: 1435021945331111690}
   m_Layer: 0
-  m_Name: whenigetbacksloparch
+  m_Name: itssloppintime
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -134,7 +134,7 @@ AudioSource:
   serializedVersion: 4
   OutputAudioMixerGroup: {fileID: 0}
   m_audioClip: {fileID: 0}
-  m_Resource: {fileID: 8300000, guid: 06d42164206ffa548831e9cae120a779, type: 3}
+  m_Resource: {fileID: 8300000, guid: ab90c8fcfd869c74db9a45422ecfb81e, type: 3}
   m_PlayOnAwake: 1
   m_Volume: 1
   m_Pitch: 1
@@ -1097,13 +1097,10 @@ MonoBehaviour:
   - {fileID: 8300000, guid: 83350870e0806e346a7479a1f4fc3881, type: 3}
   - {fileID: 8300000, guid: 5cbb3680de7eaab41bac77e2368ea098, type: 3}
   - {fileID: 8300000, guid: 6b10a4fbbadf17644818c27bf85dab54, type: 3}
-  HitsoundAud: {fileID: 0}
-  KillsoundAud: {fileID: 0}
-  SSanicAud: {fileID: 0}
   PlayerCamera: {fileID: 7686511486769673193}
   Controller: {fileID: 4975664756148467285}
   Player: {fileID: 8932068158208794212}
-  Speed: 16
+  Speed: 30.5
   JumpForce: 14
   Sensetivity: 3
   Gravity: 25
@@ -1119,13 +1116,17 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f5d7324c8f32fb04cbf7fcc69ad27e71, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Attacking
-  movement: {fileID: 0}
+  movement: {fileID: 1025696084203327508}
   cam: {fileID: 7686511486769673193}
   Shoot1Prefab: {fileID: 7067152636941230997, guid: aa750cc94c95d4347b560963fcab9bed, type: 3}
   ChargedShot: {fileID: 4755413062862370648, guid: 72b9a11213fe68f458a5c562ea304dc8, type: 3}
+  ChargedShotMid: {fileID: 3679307867962360112, guid: 62a3dbfbbfde0694b9f2e31b520419b2, type: 3}
+  ChargedShotLesser: {fileID: 3162014349966374487, guid: b9c71d4ca6ea28c45836cc9cab1aaa0d, type: 3}
+  ChargedShotSpec: {fileID: 7942540841649709833, guid: 1c5ebbae2339cf84d962e33bfe1beba0, type: 3}
   Tornado: {fileID: 7227254730107293442, guid: cafad7017ddfa3f46ad9d1694f41d68f, type: 3}
   Bomb: {fileID: 3078280170481142198, guid: 50c93a86155bf1e4897940715de26d00, type: 3}
-  KameSlopeha: {fileID: 0}
+  KameBallPrefab: {fileID: 0}
+  KameBeamPrefab: {fileID: 0}
   sanicprefab: {fileID: 7403259021842978951, guid: 9ef394c2edce5684192012273c5900e5, type: 3}
   supersanicprefab: {fileID: 2365814365696900413, guid: c7750ce0066599a4b9d421c82e14c3b9, type: 3}
   sanictankprefab: {fileID: 7679011955099315524, guid: ca89d7f48d74463479436cdff16b88f3, type: 3}
@@ -1146,6 +1147,7 @@ MonoBehaviour:
   ChargeRelease: {fileID: 0}
   ChargeFailed: {fileID: 0}
   PreCharge: {fileID: 0}
+  LMBcd: 0.5
   Shoot: 0
   canshoot: 1
   canshoottimer: 0

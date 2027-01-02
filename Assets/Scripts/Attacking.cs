@@ -12,6 +12,9 @@ public class Attacking : MonoBehaviour
     public Transform cam;
     public GameObject Shoot1Prefab;
     public GameObject ChargedShot;
+    public GameObject ChargedShotMid;
+    public GameObject ChargedShotLesser;
+    public GameObject ChargedShotSpec;
     public GameObject Tornado;
     public GameObject Bomb;
     public GameObject KameBallPrefab;
@@ -52,7 +55,8 @@ public class Attacking : MonoBehaviour
     [Header("Stats")]
     public float LMBcd = 0.5f;
 
-
+    [Space(5)]
+    [Header("Other")]
     public bool Shoot = false;
     public bool canshoot = true;
 
@@ -220,7 +224,7 @@ public class Attacking : MonoBehaviour
             {
                 aud.Stop();
 
-                if (charging == true && chargetime >= 1.96 && Failed == false)
+                if (charging == true && Failed == false)
                 {
                     RMBblast();
                 }
@@ -309,13 +313,24 @@ public class Attacking : MonoBehaviour
     void RMBblast() // shoot charged shot and play sound
     {
         
+        if(chargetime >= 1.96)//max
+        {Instantiate(ChargedShot, cam.position, cam.rotation);// instantiate
+            StartCoroutine(LMBcooldownbuff(0.1f)); //buff
+        }
+        else if (chargetime >= 1.34)//mid
+        { Instantiate(ChargedShotMid, cam.position, cam.rotation);
+            StartCoroutine(LMBcooldownbuff(0.25f));
+        }
+        else if (chargetime >= 0.74)//lesser
+        { Instantiate(ChargedShotLesser, cam.position, cam.rotation);
+            StartCoroutine(LMBcooldownbuff(0.4f));
+        }
+        else if (chargetime <= 0.74)//spec
+        { Instantiate(ChargedShotSpec, cam.position, cam.rotation); }
 
-        Instantiate(ChargedShot, cam.position, cam.rotation);
+
+
         aud.PlayOneShot(ChargeShotRelease, 0.2f);
-
-        Vector3 RMBrecoil = new Vector3(0, 0, 20); //define how strong recoil is
-        movement.Controller.SimpleMove(RMBrecoil); //apply recoil to player
-
         Hands.SetActive(false);
         Summon.SetActive(false);
         ShootL.SetActive(false);
@@ -330,6 +345,17 @@ public class Attacking : MonoBehaviour
         PreCharge.SetActive(false);
         
     }
+    
+    IEnumerator LMBcooldownbuff(float cd) //after releasing charge shot, temporarily reduce lmb cooldown
+    {
+        if(cd <= LMBcd) //if inputted cooldown is shorter than current cooldown, set cooldown.
+        {
+            LMBcd = cd; //set cooldown
+            yield return new WaitForSeconds(1.5f);
+            LMBcd = 0.5f;
+        }
+    }
+
     IEnumerator chargedshothandsfix()
     {
         yield return new WaitForSeconds(0.7f);
